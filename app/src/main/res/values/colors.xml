@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="calendar_outer_bg">#0B3FBF</color>   <!-- dark blue -->
+    <color name="calendar_inner_bg">#7FB2F5</color>   <!-- light blue -->
+    <color name="calendar_text_dark">#1A1A2E</color>
+    <color name="calendar_selected_text">#0B3FBF</color>
+    <color name="calendar_title_text">#FFFFFF</color>
+</resources>
