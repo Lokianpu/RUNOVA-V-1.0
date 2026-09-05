@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/main3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavBar">
+
+        <LinearLayout
+            android:id="@+id/whole1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/background"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:id="@+id/layout1"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/greetings"
+                    android:layout_width="120dp"
+                    android:layout_height="35dp"
+                    android:text="Targets"
+                    android:textColor="@color/white"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+                </View>
+
+                <ImageButton
+                    android:id="@+id/settingsb"
+                    android:layout_width="wrap_content"
+                    android:layout_height="35dp"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="settings"
+                    android:paddingVertical="10dp"
+                    android:src="@drawable/settingsb" />
+
+            </LinearLayout>
+
+            <!-- Content area placeholder - Add your target/goal content here -->
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Fixed nav -->
+    <LinearLayout
+        android:id="@+id/bottomNavBar"
+        android:layout_width="match_parent"
+        android:layout_height="95dp"
+        android:orientation="horizontal"
+        android:background="@drawable/navbg"
+        android:padding="25dp"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageButton
+            android:id="@+id/homeb"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="settings"
+            android:paddingTop="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/homeb" />
+
+        <ImageButton
+            android:id="@+id/analyticsb"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="settings"
+            android:paddingTop="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/analyticsb" />
+
+        <ImageButton
+            android:id="@+id/targetb"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="settings"
+            android:paddingTop="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/targetb" />
+
+        <ImageButton
+            android:id="@+id/profileb"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="settings"
+            android:paddingTop="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/profileb" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

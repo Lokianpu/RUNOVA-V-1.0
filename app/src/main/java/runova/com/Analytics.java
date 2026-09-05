@@ -19,20 +19,47 @@ public class Analytics extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_analytics);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.analytics), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main2), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        ImageButton homeb = findViewById(R.id.home);
-
+        // Navigation
+        ImageButton homeb = findViewById(R.id.homeb);
         homeb.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(Analytics.this, MainActivity.class);
                 startActivity(intent);
                 finish();
+            }
+        });
+
+        ImageButton targetb = findViewById(R.id.targetb);
+        targetb.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Analytics.this, Targets.class);
+                startActivity(intent);
+            }
+        });
+
+        ImageButton profileb = findViewById(R.id.profileb);
+        profileb.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Analytics.this, Profile.class);
+                startActivity(intent);
+            }
+        });
+
+        ImageButton settingsButton = findViewById(R.id.settingsb);
+        settingsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Analytics.this, Settings.class);
+                startActivity(intent);
             }
         });
     }
