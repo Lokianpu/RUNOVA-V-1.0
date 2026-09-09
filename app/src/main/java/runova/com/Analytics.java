@@ -2,10 +2,6 @@ package runova.com;
 
 import android.os.Bundle;
 
-import android.content.Intent;
-import android.view.View;
-import android.widget.ImageButton;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -25,46 +21,6 @@ public class Analytics extends AppCompatActivity {
             return insets;
         });
 
-        // Navigation
-        ImageButton homeb = findViewById(R.id.homeb);
-        homeb.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Analytics.this, MainActivity.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-                finish();
-            }
-        });
-
-        ImageButton targetb = findViewById(R.id.targetb);
-        targetb.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Analytics.this, Targets.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-
-        ImageButton profileb = findViewById(R.id.profileb);
-        profileb.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Analytics.this, Profile.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-
-        ImageButton settingsButton = findViewById(R.id.settingsb);
-        settingsButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Analytics.this, Settings.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
+        NavigationBar.setup(this);
     }
 }

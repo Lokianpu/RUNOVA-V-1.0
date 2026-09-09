@@ -2,11 +2,8 @@ package runova.com;
 
 import android.os.Bundle;
 
-import android.content.Intent;
 import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -49,49 +46,7 @@ public class MainActivity extends AppCompatActivity {
         // Initialize Calendar
         setupCalendar();
 
-        ImageButton analyticsb = findViewById(R.id.analyticsb);
-
-        analyticsb.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, Analytics.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-
-        ImageButton targetb = findViewById(R.id.targetb);
-
-        targetb.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, Targets.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-
-        ImageButton profileb = findViewById(R.id.profileb);
-
-        profileb.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, Profile.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-
-        ImageButton settingsButton = findViewById(R.id.settingsb);
-
-        settingsButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, Settings.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
+        NavigationBar.setup(this);
     }
 
     private void setupBarChart() {

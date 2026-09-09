@@ -1,9 +1,6 @@
 package runova.com;
 
 import android.os.Bundle;
-import android.content.Intent;
-import android.view.View;
-import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,52 +22,6 @@ public class Settings extends AppCompatActivity {
             return insets;
         });
 
-        setupNavigation();
-    }
-    
-    private void setupNavigation() {
-        // Home button
-        ImageButton homeBtn = findViewById(R.id.homeb);
-        homeBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Settings.this, MainActivity.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-        
-        // Analytics button
-        ImageButton analyticsBtn = findViewById(R.id.analyticsb);
-        analyticsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Settings.this, Analytics.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-        
-        // Target button
-        ImageButton targetBtn = findViewById(R.id.targetb);
-        targetBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Settings.this, Targets.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
-        
-        // Profile button
-        ImageButton profileBtn = findViewById(R.id.profileb);
-        profileBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Settings.this, Profile.class);
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-            }
-        });
+        NavigationBar.setup(this);
     }
 }
