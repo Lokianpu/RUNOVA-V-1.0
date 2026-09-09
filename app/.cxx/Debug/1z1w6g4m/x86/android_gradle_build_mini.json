@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/Users/loki/Desktop/untitled folder/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/loki/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/loki/Desktop/untitled folder/app/.cxx/Debug/1z1w6g4m/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/loki/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/loki/Desktop/untitled folder/app/.cxx/Debug/1z1w6g4m/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "com::@6890427a1f51a3e7e1df": {
+      "artifactName": "com",
+      "abi": "x86",
+      "output": "/Users/loki/Desktop/untitled folder/app/build/intermediates/cxx/Debug/1z1w6g4m/obj/x86/libcom.so",
+      "runtimeFiles": []
+    }
+  }
+}
