@@ -30,10 +30,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Goals"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".Profile"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

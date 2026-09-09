@@ -32,6 +32,7 @@ public class Analytics extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(Analytics.this, MainActivity.class);
                 startActivity(intent);
+                overridePendingTransition(0, 0);
                 finish();
             }
         });
@@ -42,6 +43,7 @@ public class Analytics extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(Analytics.this, Targets.class);
                 startActivity(intent);
+                overridePendingTransition(0, 0);
             }
         });
 
@@ -51,6 +53,7 @@ public class Analytics extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(Analytics.this, Profile.class);
                 startActivity(intent);
+                overridePendingTransition(0, 0);
             }
         });
 
@@ -60,6 +63,7 @@ public class Analytics extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(Analytics.this, Settings.class);
                 startActivity(intent);
+                overridePendingTransition(0, 0);
             }
         });
     }
