@@ -49,6 +49,17 @@ dependencies {
     implementation(libs.material)
     implementation(libs.core.splashscreen)
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    
+    // Room components - V1
+    implementation("androidx.room:room-runtime:2.6.1")
+    annotationProcessor("androidx.room:room-compiler:2.6.1")
+    
+    // Gson for JSON serialization - V1
+    implementation("com.google.code.gson:gson:2.10.1")
+    
+    // Room testing - V1
+    testImplementation("androidx.room:room-testing:2.6.1")
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
