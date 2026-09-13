@@ -7,6 +7,8 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -25,9 +27,10 @@ import runova.com.data.entity.User;
 /**
  * V1 - Room database singleton with basic ExecutorService
  * Central database class that ties all entities and DAOs together
+ * V2 - Added migration for User entity onboarding fields
  * 
- * Expandable: Replace executor with coroutines/RxJava, add migrations later
- * @version 1.0
+ * Expandable: Replace executor with coroutines/RxJava, add more migrations later
+ * @version 2.0
  */
 @Database(
     entities = {
@@ -37,7 +40,7 @@ import runova.com.data.entity.User;
         DailyLog.class,
         AnalyticsSummary.class
     },
-    version = 1,
+    version = 2,
     exportSchema = false // V1: disable schema export
 )
 @TypeConverters({Converters.class})
@@ -49,6 +52,23 @@ public abstract class AppDatabase extends RoomDatabase {
     // V1 - Basic single-thread executor for background database operations
     // Expandable: Replace with coroutines dispatcher or RxJava scheduler later
     private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
+    
+    // V2 - Migration from version 1 to 2: Add onboarding fields to users table
+    static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            // Add 9 new columns to users table with default values
+            database.execSQL("ALTER TABLE users ADD COLUMN first_name TEXT DEFAULT ''");
+            database.execSQL("ALTER TABLE users ADD COLUMN last_name TEXT DEFAULT ''");
+            database.execSQL("ALTER TABLE users ADD COLUMN date_of_birth INTEGER");
+            database.execSQL("ALTER TABLE users ADD COLUMN gender TEXT DEFAULT ''");
+            database.execSQL("ALTER TABLE users ADD COLUMN height_cm INTEGER DEFAULT 0");
+            database.execSQL("ALTER TABLE users ADD COLUMN weight_kg INTEGER DEFAULT 0");
+            database.execSQL("ALTER TABLE users ADD COLUMN running_experience TEXT DEFAULT ''");
+            database.execSQL("ALTER TABLE users ADD COLUMN weekly_availability TEXT DEFAULT ''");
+            database.execSQL("ALTER TABLE users ADD COLUMN primary_goal TEXT DEFAULT ''");
+        }
+    };
     
     // Abstract DAO methods - Room will generate implementations
     public abstract UserDao userDao();
@@ -74,6 +94,7 @@ public abstract class AppDatabase extends RoomDatabase {
                         DATABASE_NAME
                     )
                     .addCallback(new DatabaseCallback()) // V1 callback hooks
+                    .addMigrations(MIGRATION_1_2) // V2 migration
                     .build();
                 }
             }

@@ -1,5 +1,6 @@
 package runova.com;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import android.view.Gravity;
@@ -23,6 +24,9 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
+import runova.com.data.database.AppDatabase;
+import runova.com.data.entity.User;
+
 public class MainActivity extends AppCompatActivity {
 
     private BarChart barChart;
@@ -33,6 +37,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        
+        // V2 - Check if user exists, redirect to onboarding if not
+        checkUserAndRedirectIfNeeded();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -45,8 +52,24 @@ public class MainActivity extends AppCompatActivity {
         
         // Initialize Calendar
         setupCalendar();
+        
+        // V1 - Wire "view all" button to TasksActivity_v1
+        setupViewAllButton();
 
         NavigationBar.setup(this);
+    }
+    
+    /**
+     * V1 - Setup "view all" button to navigate to TasksActivity_v1
+     */
+    private void setupViewAllButton() {
+        android.widget.Button viewAllBtn = findViewById(R.id.button);
+        if (viewAllBtn != null) {
+            viewAllBtn.setOnClickListener(v -> {
+                android.content.Intent intent = new android.content.Intent(MainActivity.this, TasksActivity_v1.class);
+                startActivity(intent);
+            });
+        }
     }
 
     private void setupBarChart() {
@@ -129,5 +152,27 @@ public class MainActivity extends AppCompatActivity {
         // Refresh calendar when app comes to foreground
         // This ensures date updates when user reopens app next day
         setupCalendar();
+    }
+    
+    /**
+     * V2 - Check if user exists in database
+     * Redirect to SignInActivity_v1 if no user found (first launch)
+     */
+    private void checkUserAndRedirectIfNeeded() {
+        AppDatabase db = AppDatabase.getInstance(this);
+        AppDatabase.getDatabaseExecutor().execute(() -> {
+            User user = db.userDao().getUser();
+            
+            if (user == null) {
+                // No user exists, redirect to onboarding flow
+                runOnUiThread(() -> {
+                    Intent intent = new Intent(MainActivity.this, SignInActivity_v1.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                });
+            }
+            // If user exists, continue normally (already on MainActivity)
+        });
     }
 }

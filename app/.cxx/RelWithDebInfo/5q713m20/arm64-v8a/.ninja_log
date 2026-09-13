@@ -1,3 +1,4 @@
 # ninja log v5
 0	71	1789046788805470557	CMakeFiles/com.dir/com.cpp.o	96e5969800356799
 71	182	1789046788914648821	/Users/loki/Desktop/untitled folder/app/build/intermediates/cxx/RelWithDebInfo/5q713m20/obj/arm64-v8a/libcom.so	728826e07f5ce5b9
+0	7	0	clean	59ebce609f9eb6e5

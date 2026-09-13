@@ -37,6 +37,35 @@
             android:name=".Settings"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- V1 - Daily Tasks/Activities Screen -->
+        <activity
+            android:name=".TasksActivity_v1"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- V1 - Timer Activity for Timed Tasks -->
+        <activity
+            android:name=".ActivityTimerActivity_v1"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        
+        <!-- V2 - Onboarding Flow Activities -->
+        <activity
+            android:name=".SignInActivity_v1"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait" />
+        
+        <activity
+            android:name=".QuestionnaireActivity_v1"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait" />
+        
+        <activity
+            android:name=".LoadingActivity_v1"
+            android:exported="false"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

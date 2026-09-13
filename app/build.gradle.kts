@@ -4,14 +4,12 @@ plugins {
 
 android {
     namespace = "runova.com"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "runova.com"
         minSdk = 33
-        targetSdk = 37
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 

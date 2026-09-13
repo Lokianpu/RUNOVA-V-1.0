@@ -8,4 +8,10 @@
     <color name="calendar_text_dark">#1A1A2E</color>
     <color name="calendar_selected_text">#0B3FBF</color>
     <color name="calendar_title_text">#FFFFFF</color>
+    
+    <!-- V2 - Onboarding colors -->
+    <color name="card_bg">#FF0174DB</color>          <!-- Card background -->
+    <color name="button_primary">#0637AE</color>     <!-- Primary button -->
+    <color name="input_bg">#FF7FB2F5</color>         <!-- Input field background -->
+    <color name="error_text">#FF5252</color>         <!-- Error messages -->
 </resources>

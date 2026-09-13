@@ -32,13 +32,13 @@ public class NavigationBar {
             }
         });
 
-        // Targets button
+        // Targets button - V1: Now navigates to TasksActivity_v1
         ImageButton targetBtn = activity.findViewById(R.id.targetb);
         targetBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (activity instanceof Targets) return;
-                Intent intent = new Intent(activity, Targets.class);
+                if (activity instanceof TasksActivity_v1) return;
+                Intent intent = new Intent(activity, TasksActivity_v1.class);
                 activity.startActivity(intent);
                 activity.overridePendingTransition(0, 0);
             }
