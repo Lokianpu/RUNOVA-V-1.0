@@ -54,6 +54,10 @@ public class Task {
     @ColumnInfo(name = "requires_timer")
     private boolean requiresTimer;
     
+    // V3 - Notes field for test data marking
+    @ColumnInfo(name = "notes")
+    private String notes;
+    
     // V1 - Basic constructor
     public Task(long routineId, @NonNull TaskType type, @NonNull String name, 
                 int durationMinutes, String scheduledTime, int dayOfWeek, boolean requiresTimer) {
@@ -132,5 +136,13 @@ public class Task {
     
     public void setRequiresTimer(boolean requiresTimer) {
         this.requiresTimer = requiresTimer;
+    }
+    
+    public String getNotes() {
+        return notes;
+    }
+    
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }

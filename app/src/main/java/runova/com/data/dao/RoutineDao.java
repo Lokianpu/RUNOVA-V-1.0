@@ -48,4 +48,8 @@ public interface RoutineDao {
     // V1 - Delete all routines (for testing/reset)
     @Query("DELETE FROM routines")
     void deleteAll();
+    
+    // V3 - Delete routines by notes marker (for test data cleanup)
+    @Query("DELETE FROM routines WHERE notes = :marker")
+    int deleteByNotesMarker(String marker);
 }

@@ -34,6 +34,10 @@ public class Routine {
     @ColumnInfo(name = "is_active")
     private boolean isActive; // For future: multiple routines per level
     
+    // V3 - Notes field for test data marking
+    @ColumnInfo(name = "notes")
+    private String notes;
+    
     // V1 - Basic constructor
     public Routine(@NonNull Level level, @NonNull String name, String description, boolean isActive) {
         this.level = level;
@@ -84,5 +88,13 @@ public class Routine {
     
     public void setActive(boolean active) {
         isActive = active;
+    }
+    
+    public String getNotes() {
+        return notes;
+    }
+    
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }

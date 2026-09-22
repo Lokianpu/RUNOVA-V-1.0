@@ -39,11 +39,20 @@ public class TaskSectionManager_v1 {
         // Sort missed by scheduled time
         sortByScheduledTime(missed);
         
-        // Create sections (PENDING starts expanded, others collapsed)
-        sections.add(new TaskSection_v1("PENDING TASKS (" + pending.size() + ")", pending.size(), true, pending));
-        sections.add(new TaskSection_v1("COMPLETED (" + completed.size() + ")", completed.size(), false, completed));
-        sections.add(new TaskSection_v1("MISSED (" + missed.size() + ")", missed.size(), false, missed));
-        
+        // Sentence-case section titles, per DESIGN.md section 11
+        sections.add(new TaskSection_v1("Pending tasks", pending.size(), false, pending));
+        sections.add(new TaskSection_v1("Completed", completed.size(), false, completed));
+        sections.add(new TaskSection_v1("Missed", missed.size(), false, missed));
+
+        // Open the first non-empty section. Under the strict miss policy an
+        // all-missed day would otherwise render headers with no cards at all.
+        for (TaskSection_v1 section : sections) {
+            if (section.getCount() > 0) {
+                section.setExpanded(true);
+                break;
+            }
+        }
+
         return sections;
     }
     

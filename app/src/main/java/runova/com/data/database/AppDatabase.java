@@ -13,12 +13,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import runova.com.data.dao.AnalyticsDao;
 import runova.com.data.dao.DailyLogDao;
 import runova.com.data.dao.RoutineDao;
 import runova.com.data.dao.TaskDao;
 import runova.com.data.dao.UserDao;
-import runova.com.data.entity.AnalyticsSummary;
 import runova.com.data.entity.DailyLog;
 import runova.com.data.entity.Routine;
 import runova.com.data.entity.Task;
@@ -28,19 +26,19 @@ import runova.com.data.entity.User;
  * V1 - Room database singleton with basic ExecutorService
  * Central database class that ties all entities and DAOs together
  * V2 - Added migration for User entity onboarding fields
- * 
+ * V4 - Dropped the unused analytics_summary table
+ *
  * Expandable: Replace executor with coroutines/RxJava, add more migrations later
- * @version 2.0
+ * @version 4.0
  */
 @Database(
     entities = {
         User.class,
         Routine.class,
         Task.class,
-        DailyLog.class,
-        AnalyticsSummary.class
+        DailyLog.class
     },
-    version = 2,
+    version = 4,
     exportSchema = false // V1: disable schema export
 )
 @TypeConverters({Converters.class})
@@ -70,12 +68,30 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
     
+    // V3 - Migration from version 2 to 3: Add notes field for test data marking
+    static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            // Add notes column to users, routines, and tasks tables
+            database.execSQL("ALTER TABLE users ADD COLUMN notes TEXT");
+            database.execSQL("ALTER TABLE routines ADD COLUMN notes TEXT");
+            database.execSQL("ALTER TABLE tasks ADD COLUMN notes TEXT");
+        }
+    };
+    
+    // V4 - Migration from version 3 to 4: Drop the unused analytics_summary table
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("DROP TABLE IF EXISTS analytics_summary");
+        }
+    };
+
     // Abstract DAO methods - Room will generate implementations
     public abstract UserDao userDao();
     public abstract RoutineDao routineDao();
     public abstract TaskDao taskDao();
     public abstract DailyLogDao dailyLogDao();
-    public abstract AnalyticsDao analyticsDao();
     
     /**
      * V1 - Get singleton database instance
@@ -94,7 +110,7 @@ public abstract class AppDatabase extends RoomDatabase {
                         DATABASE_NAME
                     )
                     .addCallback(new DatabaseCallback()) // V1 callback hooks
-                    .addMigrations(MIGRATION_1_2) // V2 migration
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4) // V2 + V3 + V4 migrations
                     .build();
                 }
             }

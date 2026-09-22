@@ -40,6 +40,10 @@ public interface TaskDao {
     // V1 - Get tasks by routine ID
     @Query("SELECT * FROM tasks WHERE routine_id = :routineId")
     List<Task> getTasksByRoutineId(long routineId);
+
+    // V2 - Get tasks for several routines in one query (avoids per-routine loops)
+    @Query("SELECT * FROM tasks WHERE routine_id IN (:routineIds) ORDER BY scheduled_time ASC")
+    List<Task> getTasksByRoutineIds(List<Long> routineIds);
     
     // V1 - Get task by ID
     @Query("SELECT * FROM tasks WHERE id = :taskId")
@@ -60,4 +64,8 @@ public interface TaskDao {
     // V1 - Delete all tasks (for testing/reset)
     @Query("DELETE FROM tasks")
     void deleteAll();
+    
+    // V3 - Delete tasks by routine notes marker (for test data cleanup)
+    @Query("DELETE FROM tasks WHERE routine_id IN (SELECT id FROM routines WHERE notes = :marker)")
+    int deleteByRoutineNotesMarker(String marker);
 }

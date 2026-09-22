@@ -63,6 +63,10 @@ public class User implements Serializable {
     @ColumnInfo(name = "created_at")
     private Date createdAt;
     
+    // V3 - Notes field for test data marking
+    @ColumnInfo(name = "notes")
+    private String notes;
+    
     // V1 - Basic constructor (kept for backward compatibility)
     @androidx.room.Ignore
     public User(@NonNull Level level, String questionnaireJson, Date createdAt) {
@@ -194,5 +198,13 @@ public class User implements Serializable {
     
     public void setCreatedAt(Date createdAt) {
         this.createdAt = createdAt;
+    }
+    
+    public String getNotes() {
+        return notes;
+    }
+    
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }

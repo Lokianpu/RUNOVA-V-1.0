@@ -2,6 +2,7 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.RUNOVA" parent="Theme.Material3.DayNight.NoActionBar" />
 
+    <!-- Splash theme, applied to the launcher activity in AndroidManifest.xml -->
     <style name="SplashTheme" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
@@ -9,10 +10,8 @@
         <item name="postSplashScreenTheme">@style/Theme.RUNOVA</item>
     </style>
 
-    <style name="Theme.RUNOVA." parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.RUNOVA" parent="Base.Theme.RUNOVA">
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
-
-    <style name="Theme.RUNOVA" parent="Base.Theme.RUNOVA" />
 </resources>

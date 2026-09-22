@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="4dp"
+    app:cardBackgroundColor="@color/input_bg"
+    app:cardCornerRadius="@dimen/card_radius_sm"
+    app:cardElevation="2dp">
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+        
+        <!-- Task Type Icon -->
+        <ImageView
+            android:id="@+id/ivTaskIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/jogging"
+            android:tint="@color/white" />
+        
+        <!-- Task Info (Name + Time + Duration) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp">
+            
+            <TextView
+                android:id="@+id/tvTaskName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:text="Run 45min" />
+            
+            <TextView
+                android:id="@+id/tvTaskDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#CCFFFFFF"
+                android:textSize="12sp"
+                android:text="06:30 • 45 min" />
+        </LinearLayout>
+        
+        <!-- Action Button -->
+        <Button
+            android:id="@+id/btnTaskAction"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minWidth="100dp"
+            android:backgroundTint="@color/surface_card"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:paddingHorizontal="12dp"
+            android:text="Start Timer" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

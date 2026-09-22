@@ -44,4 +44,12 @@ public interface UserDao {
     // V1 - Delete all users (for testing/reset)
     @Query("DELETE FROM users")
     void deleteAll();
+    
+    // V3 - Get users by notes marker (for test data identification)
+    @Query("SELECT * FROM users WHERE notes = :marker")
+    List<User> getUsersByNotesMarker(String marker);
+    
+    // V3 - Delete users by notes marker (for test data cleanup)
+    @Query("DELETE FROM users WHERE notes = :marker")
+    int deleteByNotesMarker(String marker);
 }

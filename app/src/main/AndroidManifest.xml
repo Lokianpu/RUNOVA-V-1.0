@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- V3 - Reminder and sleep alarm permissions -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,6 +19,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:theme="@style/SplashTheme"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -37,15 +43,10 @@
             android:name=".Settings"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <!-- V1 - Daily Tasks/Activities Screen -->
-        <activity
-            android:name=".TasksActivity_v1"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
         <!-- V1 - Timer Activity for Timed Tasks -->
         <activity
             android:name=".ActivityTimerActivity_v1"
-            android:exported="false"
+            android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         
@@ -66,6 +67,27 @@
             android:name=".LoadingActivity_v1"
             android:exported="false"
             android:screenOrientation="portrait" />
+        
+        <!-- V2 - History Activity -->
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait" />
+
+        <!-- V3 - Reminder alarm delivery -->
+        <receiver
+            android:name=".notify.AlarmReceiver_v1"
+            android:exported="false" />
+
+        <!-- V3 - Re-arm reminders after device restart -->
+        <receiver
+            android:name=".notify.BootReceiver_v1"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

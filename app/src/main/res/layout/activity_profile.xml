@@ -83,6 +83,7 @@
                         android:paddingStart="16dp">
 
                         <TextView
+                            android:id="@+id/tvProfileName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/white"
@@ -91,6 +92,7 @@
                             android:text="Runner" />
 
                         <TextView
+                            android:id="@+id/tvProfileLevel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -145,12 +147,13 @@
                             android:paddingVertical="8dp">
 
                             <TextView
+                                android:id="@+id/tvProfileHeight"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/white"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
-                                android:text="175" />
+                                android:text="0" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -170,12 +173,13 @@
                             android:paddingVertical="8dp">
 
                             <TextView
+                                android:id="@+id/tvProfileWeight"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/white"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
-                                android:text="70" />
+                                android:text="0" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -209,19 +213,20 @@
                             android:paddingVertical="8dp">
 
                             <TextView
+                                android:id="@+id/tvProfileSessions"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/white"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
-                                android:text="25" />
+                                android:text="0" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/white"
                                 android:textSize="12sp"
-                                android:text="Weekly KM" />
+                                android:text="Sessions" />
 
                         </LinearLayout>
 
@@ -234,19 +239,20 @@
                             android:paddingVertical="8dp">
 
                             <TextView
+                                android:id="@+id/tvProfileStreak"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/white"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
-                                android:text="7" />
+                                android:text="0" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/white"
                                 android:textSize="12sp"
-                                android:text="Day Streak" />
+                                android:text="Day streak" />
 
                         </LinearLayout>
 
@@ -320,6 +326,50 @@
 
                     </LinearLayout>
 
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- History Button Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FF0174DB"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="5dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="15dp"
+                    android:gravity="center_vertical">
+                    
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_history"
+                        android:tint="@color/white" />
+                    
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:text="View History" />
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:tint="@color/white" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 

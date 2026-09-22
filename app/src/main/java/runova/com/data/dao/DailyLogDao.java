@@ -69,4 +69,41 @@ public interface DailyLogDao {
     // V1 - Delete all logs (for testing/reset)
     @Query("DELETE FROM daily_logs")
     void deleteAll();
+    
+    // V2 - Get tasks with log data by status and date (for Targets screen)
+    @Query("SELECT dl.id as logId, dl.task_id as taskId, dl.date, dl.status, " +
+           "dl.completed_at as completedAt, t.name as taskName, t.type, " +
+           "t.duration_minutes as durationMinutes, t.scheduled_time as scheduledTime, " +
+           "t.requires_timer as requiresTimer " +
+           "FROM daily_logs dl " +
+           "INNER JOIN tasks t ON dl.task_id = t.id " +
+           "WHERE dl.status = :status AND dl.date = :date " +
+           "ORDER BY t.scheduled_time ASC")
+    List<runova.com.data.model.TaskWithLog> getTasksWithLogByStatusAndDate(TaskStatus status, Date date);
+    
+    // V2 - Get all tasks with log data for date range (for History screen)
+    @Query("SELECT dl.id as logId, dl.task_id as taskId, dl.date, dl.status, " +
+           "dl.completed_at as completedAt, t.name as taskName, t.type, " +
+           "t.duration_minutes as durationMinutes, t.scheduled_time as scheduledTime, " +
+           "t.requires_timer as requiresTimer " +
+           "FROM daily_logs dl " +
+           "INNER JOIN tasks t ON dl.task_id = t.id " +
+           "WHERE dl.date BETWEEN :startDate AND :endDate " +
+           "ORDER BY dl.date DESC, t.scheduled_time ASC")
+    List<runova.com.data.model.TaskWithLog> getHistoryTasksWithLog(Date startDate, Date endDate);
+    
+    // V2 - Get summary counts for date range (for History screen)
+    @Query("SELECT " +
+           "(SELECT COUNT(*) FROM daily_logs WHERE status = 'FINISHED' AND date BETWEEN :startDate AND :endDate) as completed, " +
+           "(SELECT COUNT(*) FROM daily_logs WHERE status = 'PENDING' AND date BETWEEN :startDate AND :endDate) as pending, " +
+           "(SELECT COUNT(*) FROM daily_logs WHERE status = 'MISSED' AND date BETWEEN :startDate AND :endDate) as missed")
+    runova.com.data.model.HistorySummary getHistorySummary(Date startDate, Date endDate);
+    
+    // V2 - Delete old logs beyond retention period (for History cleanup)
+    @Query("DELETE FROM daily_logs WHERE date < :cutoffDate")
+    int deleteOldLogs(Date cutoffDate);
+    
+    // V3 - Delete daily logs by routine notes marker (for test data cleanup)
+    @Query("DELETE FROM daily_logs WHERE task_id IN (SELECT id FROM tasks WHERE routine_id IN (SELECT id FROM routines WHERE notes = :marker))")
+    int deleteByRoutineNotesMarker(String marker);
 }
